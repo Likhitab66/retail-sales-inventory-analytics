@@ -1,0 +1,204 @@
+# Retail Sales & Inventory Analytics
+
+**End-to-end retail analytics pipeline: simulate two years of SKU-level sales and inventory, measure availability with a velocity-weighted in-stock metric (WISP), predict stockouts, forecast demand, and ship it all to an interactive dashboard and Power BI.**
+
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Tests](https://img.shields.io/badge/tests-pytest-brightgreen)
+
+Portfolio implementation of a master's capstone project. All data is synthetic and fully reproducible (seed **42**), so the entire analysis can be regenerated from scratch with six commands.
+
+![Dashboard preview](assets/dashboard_overview.png)
+
+## Overview
+
+Retailers lose revenue twice when a shelf goes empty: the immediate lost sale and the misleading signal it leaves in the sales history. This project builds the full analytics loop around that problem:
+
+1. **Simulate** 200 SKUs x 6 categories x 104 weeks with seasonality, holiday spikes, promotions, supplier lead times, and a reorder-point inventory policy. Stockouts *censor* sales — the generator records both true demand and fulfilled sales, so every downstream metric can be validated against ground truth.
+2. **Measure** availability with the **Weighted In-Stock Percentage (WISP)** — the project's signature metric — which weights each SKU's in-stock status by its trailing sales velocity so that a stocked-out best-seller hurts the score far more than a stocked-out slow mover.
+3. **Predict** which SKUs will stock out in the next 4 weeks with a random forest trained on velocity, availability, inventory-cover, lead-time, and promo-calendar features (proper time-based split with an embargo).
+4. **Forecast** weekly sales per SKU with a global gradient-boosted tree model over lag/rolling features, backtested with an expanding window.
+5. **Publish**: a self-contained interactive Plotly dashboard, static matplotlib previews, and a Power BI-ready star schema with a step-by-step rebuild guide ([POWERBI.md](POWERBI.md)).
+
+### The WISP metric
+
+Plain in-stock percentage treats every SKU equally. WISP weights each SKU's weekly in-stock indicator by its trailing sales velocity:
+
+```text
+             sum_i ( v_it * s_it )
+WISP_t  =  ------------------------
+             sum_i (     v_it     )
+
+s_it = 1 if SKU i ended week t with inventory > 0, else 0
+v_it = trailing 8-week mean of SKU i's fulfilled sales, through week t-1
+```
+
+The one-week shift in `v_it` makes the weight strictly historical: a stockout in week *t* cannot deflate its own weight. In this run, WISP diverges from the plain in-stock rate exactly where it should — e.g. Home & Kitchen's WISP (90.8%) sits *above* its plain rate (89.3%) because its stockouts concentrate in slow movers, while Electronics' WISP (86.9%) falls *below* its plain rate (87.7%) because high-velocity SKUs are the ones stocking out.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[generate_data.py<br/>synthetic simulator] -->|data/sales_inventory.csv<br/>data/sku_master.csv| B[wisp.py<br/>weighted in-stock %]
+    A --> C[stockout_risk.py<br/>RandomForest 4-week risk]
+    A --> D[forecast.py<br/>HistGradientBoosting backtest]
+    B -->|outputs/wisp_weekly.csv| E[dashboard.py<br/>Plotly HTML + PNG preview]
+    C -->|outputs/stockout_risk_scores.csv| E
+    D -->|outputs/forecasts.csv| E
+    B --> F[export_powerbi.py<br/>star schema CSVs]
+    C --> F
+    D --> F
+    A --> F
+    F -->|exports/*.csv| G[(Power BI<br/>POWERBI.md guide)]
+```
+
+## Quickstart
+
+Requires Python 3.11 on Windows (the commands below assume the Windows venv layout; on macOS/Linux use `.venv/bin/activate`).
+
+```powershell
+# PowerShell
+git clone https://github.com/Likhitab66/retail-sales-inventory-analytics.git
+cd retail-sales-inventory-analytics
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+```bash
+# Git Bash
+git clone https://github.com/Likhitab66/retail-sales-inventory-analytics.git
+cd retail-sales-inventory-analytics
+python -m venv .venv
+source .venv/Scripts/activate
+python -m pip install -r requirements.txt
+```
+
+Then run the full pipeline (each step prints its results):
+
+```bash
+python -m src.generate_data     # 1. simulate data      -> data/
+python -m src.wisp              # 2. WISP metric        -> outputs/wisp_weekly.csv
+python -m src.stockout_risk     # 3. risk model         -> outputs/ + assets/
+python -m src.forecast          # 4. forecast backtest  -> outputs/ + assets/
+python -m src.dashboard         # 5. dashboard          -> outputs/dashboard.html
+python -m src.export_powerbi    # 6. Power BI exports   -> exports/
+pytest                          # run the test suite
+```
+
+Open `outputs/dashboard.html` in any browser — it is fully self-contained (no internet needed). `data/` and `exports/` are committed for convenience; `outputs/` is gitignored and regenerated by the commands above.
+
+## Usage
+
+Every module is an argparse CLI; run with `--help` for all options.
+
+| Module | What it does | Key options |
+| --- | --- | --- |
+| `python -m src.generate_data` | Simulates SKU master + weekly sales/inventory facts with demand vs fulfilled-sales split | `--seed 42`, `--n-skus 200`, `--n-weeks 104`, `--out-dir data` |
+| `python -m src.wisp` | Computes weekly WISP per category + overall, prints summary table | `--trailing-weeks 8`, `--data-dir`, `--out-dir` |
+| `python -m src.stockout_risk` | Trains the 4-week stockout classifier, writes per-SKU risk scores and evaluation plots | `--data-dir`, `--out-dir`, `--assets-dir` |
+| `python -m src.forecast` | Expanding-window backtest of the global sales forecaster, reports MAPE/WAPE | `--data-dir`, `--out-dir`, `--assets-dir` |
+| `python -m src.dashboard` | Builds the interactive HTML dashboard + static preview (requires steps 2-4 first) | `--data-dir`, `--out-dir`, `--assets-dir` |
+| `python -m src.export_powerbi` | Writes the star-schema CSVs for Power BI (requires steps 2-4 first) | `--data-dir`, `--outputs-dir`, `--export-dir` |
+
+## Results
+
+All numbers below are from the committed dataset (seed 42, 200 SKUs x 104 weeks = 20,800 SKU-weeks), reproduced by the Quickstart commands. Headline simulation facts: **8.9%** of SKU-weeks end in a stockout and **5.3%** of total demand is lost.
+
+### WISP vs plain in-stock rate (mean over all 104 weeks)
+
+| Category | WISP | Plain in-stock % |
+| --- | --- | --- |
+| Electronics | 86.9% | 87.7% |
+| Apparel | 88.9% | 89.4% |
+| Home & Kitchen | 90.8% | 89.3% |
+| Beverages | 92.5% | 92.8% |
+| Grocery | 92.6% | 92.9% |
+| Health & Beauty | 95.3% | 94.7% |
+| **OVERALL** | **92.2%** | **91.1%** |
+
+### Stockout risk model (next 4 weeks, RandomForestClassifier)
+
+Time-based split: 14,000 training rows, 5,000 test rows (last ~25% of weeks, 4-week embargo). Test-set base rate: 33.1%.
+
+| Metric (threshold 0.5) | Value |
+| --- | --- |
+| Precision | 0.693 |
+| Recall | 0.869 |
+| F1 | 0.771 |
+| Average precision (PR-AUC) | 0.849 |
+
+<p>
+<img src="assets/risk_precision_recall.png" alt="Precision-recall curve" width="49%">
+<img src="assets/feature_importance.png" alt="Feature importances" width="49%">
+</p>
+
+Supplier lead time dominates the importances, followed by the trailing in-stock rate and inventory cover — consistent with the simulator's mechanics, where long-lead-time SKUs are the ones the reorder policy fails to protect.
+
+### Sales forecast (HistGradientBoostingRegressor, Poisson loss)
+
+Why a global tree model instead of per-SKU ETS/ARIMA: it pools strength across 200 short weekly series, natively ingests promo/calendar/price regressors, and fits in seconds. Backtest: 3 expanding-window folds x 8 weeks (2025-07-14 to 2025-12-22).
+
+| Category | MAPE | WAPE |
+| --- | --- | --- |
+| Health & Beauty | 27.5% | 20.4% |
+| Grocery | 32.1% | 23.0% |
+| Beverages | 33.6% | 23.0% |
+| Home & Kitchen | 35.9% | 26.6% |
+| Apparel | 29.8% | 27.3% |
+| Electronics | 40.6% | 31.9% |
+| **OVERALL** | **33.2%** | **23.8%** |
+
+WAPE is the headline number (MAPE over-penalizes low-volume weeks; weeks with zero actuals are excluded from MAPE). Electronics is hardest — lowest volume, biggest holiday spikes.
+
+![Forecast examples](assets/forecast_examples.png)
+
+### Dashboard KPIs (latest simulated week, 2025-12-22)
+
+Latest overall WISP **84.9%** (holiday-season dip) | Lost demand share **5.3%** | SKUs at high stockout risk (p >= 0.5) **88** | Avg weekly units sold **7,836**
+
+## Project Structure
+
+```text
+retail-sales-inventory-analytics/
+├── src/
+│   ├── __init__.py
+│   ├── generate_data.py     # synthetic data simulator (seed 42)
+│   ├── wisp.py              # Weighted In-Stock Percentage metric
+│   ├── stockout_risk.py     # 4-week stockout risk classifier
+│   ├── forecast.py          # global sales forecaster + backtest
+│   ├── dashboard.py         # Plotly dashboard + matplotlib preview
+│   └── export_powerbi.py    # star-schema exports for Power BI
+├── tests/                   # pytest suite (schema, WISP math, models, exports)
+├── data/                    # committed: generated input data (seed 42)
+├── exports/                 # committed: Power BI star-schema CSVs
+├── assets/                  # committed: README images
+├── outputs/                 # gitignored: CSV outputs + dashboard.html
+├── POWERBI.md               # Power BI rebuild guide (model + DAX)
+├── requirements.txt         # pinned dependencies
+├── pytest.ini
+├── LICENSE
+└── README.md
+```
+
+## Testing
+
+```bash
+pytest
+```
+
+15 tests cover the generator's accounting invariants (sales never exceed demand or stock, inventory balance, lost sales only on stockout weeks, determinism), WISP verified against a hand-computed fixture, risk-model probability bounds and split hygiene, the forecast backtest's time ordering and error math, and the Power BI export contract.
+
+## Limitations
+
+- The data is synthetic; real point-of-sale data has messier calendars, price changes, and substitution effects the simulator does not model.
+- Forecasts target *fulfilled* sales, which are censored by stockouts; a production system would forecast unconstrained demand (the generator does emit `demand_units` for exactly that extension).
+- The risk model's promo-calendar feature assumes promotions are known 4 weeks ahead, which mirrors retail practice but is an assumption nonetheless.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+---
+
+Built by **Likhita Burada**.

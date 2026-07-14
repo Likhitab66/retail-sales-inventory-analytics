@@ -1,0 +1,17 @@
+# Virtual environments
+.venv/
+.venv-verify/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated at runtime (regenerate with the pipeline commands in README)
+outputs/
+
+# Editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

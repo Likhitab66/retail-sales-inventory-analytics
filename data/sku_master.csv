@@ -1,0 +1,201 @@
+sku_id,category,supplier,lead_time_weeks,unit_price,base_weekly_demand
+SKU-0001,Grocery,Acme Distribution,1,103.31,37.58
+SKU-0002,Beverages,Global Imports Co,4,13.11,68.71
+SKU-0003,Home & Kitchen,Pacific Wholesale,3,94.76,19.07
+SKU-0004,Electronics,Global Imports Co,4,55.15,9.92
+SKU-0005,Apparel,Pacific Wholesale,3,77.98,31.22
+SKU-0006,Health & Beauty,Northwind Traders,2,54.32,49.82
+SKU-0007,Grocery,Northwind Traders,2,9.53,70.83
+SKU-0008,Beverages,Acme Distribution,1,76.54,66.82
+SKU-0009,Home & Kitchen,Acme Distribution,1,116.54,13.25
+SKU-0010,Electronics,Global Imports Co,4,93.85,9.33
+SKU-0011,Apparel,Global Imports Co,4,7.17,27.95
+SKU-0012,Health & Beauty,Acme Distribution,1,82.6,36.12
+SKU-0013,Grocery,Global Imports Co,4,40.45,49.97
+SKU-0014,Beverages,Pacific Wholesale,3,57.41,31.2
+SKU-0015,Home & Kitchen,Global Imports Co,4,58.13,17.1
+SKU-0016,Electronics,Acme Distribution,1,81.04,6.9
+SKU-0017,Apparel,Global Imports Co,4,100.21,28.09
+SKU-0018,Health & Beauty,Northwind Traders,2,47.72,33.3
+SKU-0019,Grocery,Global Imports Co,4,18.49,88.81
+SKU-0020,Beverages,Northwind Traders,2,2.87,61.08
+SKU-0021,Home & Kitchen,Global Imports Co,4,85.21,23.91
+SKU-0022,Electronics,Global Imports Co,4,56.15,8.66
+SKU-0023,Apparel,Pacific Wholesale,3,15.51,19.44
+SKU-0024,Health & Beauty,Pacific Wholesale,3,57.59,20.32
+SKU-0025,Grocery,Global Imports Co,4,76.9,51.61
+SKU-0026,Beverages,Pacific Wholesale,3,67.99,58.58
+SKU-0027,Home & Kitchen,Global Imports Co,4,53.53,15.39
+SKU-0028,Electronics,Northwind Traders,2,50.21,14.71
+SKU-0029,Apparel,Global Imports Co,4,8.88,13.21
+SKU-0030,Health & Beauty,Global Imports Co,4,36.64,37.52
+SKU-0031,Grocery,Northwind Traders,2,94.5,49.51
+SKU-0032,Beverages,Pacific Wholesale,3,49.95,59.63
+SKU-0033,Home & Kitchen,Northwind Traders,2,4.68,13.36
+SKU-0034,Electronics,Global Imports Co,4,87.24,8.42
+SKU-0035,Apparel,Pacific Wholesale,3,61.12,17.81
+SKU-0036,Health & Beauty,Northwind Traders,2,84.17,37.25
+SKU-0037,Grocery,Northwind Traders,2,37.58,57.4
+SKU-0038,Beverages,Northwind Traders,2,44.69,43.41
+SKU-0039,Home & Kitchen,Global Imports Co,4,115.5,9.93
+SKU-0040,Electronics,Acme Distribution,1,84.57,11.97
+SKU-0041,Apparel,Northwind Traders,2,93.89,39.48
+SKU-0042,Health & Beauty,Northwind Traders,2,55.02,41.81
+SKU-0043,Grocery,Pacific Wholesale,3,108.51,39.13
+SKU-0044,Beverages,Northwind Traders,2,25.88,65.68
+SKU-0045,Home & Kitchen,Pacific Wholesale,3,22.86,20.03
+SKU-0046,Electronics,Northwind Traders,2,91.51,5.22
+SKU-0047,Apparel,Northwind Traders,2,76.02,24.43
+SKU-0048,Health & Beauty,Pacific Wholesale,3,78.68,61.68
+SKU-0049,Grocery,Pacific Wholesale,3,6.91,65.04
+SKU-0050,Beverages,Acme Distribution,1,40.92,82.95
+SKU-0051,Home & Kitchen,Pacific Wholesale,3,71.34,34.77
+SKU-0052,Electronics,Acme Distribution,1,111.16,7.5
+SKU-0053,Apparel,Global Imports Co,4,71.73,11.84
+SKU-0054,Health & Beauty,Pacific Wholesale,3,115.11,27.15
+SKU-0055,Grocery,Northwind Traders,2,11.76,69.09
+SKU-0056,Beverages,Northwind Traders,2,59.9,110.52
+SKU-0057,Home & Kitchen,Northwind Traders,2,57.87,11.53
+SKU-0058,Electronics,Global Imports Co,4,41.13,11.28
+SKU-0059,Apparel,Pacific Wholesale,3,4.55,16.7
+SKU-0060,Health & Beauty,Pacific Wholesale,3,107.75,48.47
+SKU-0061,Grocery,Pacific Wholesale,3,14.81,37.65
+SKU-0062,Beverages,Acme Distribution,1,35.19,36.16
+SKU-0063,Home & Kitchen,Acme Distribution,1,92.7,39.88
+SKU-0064,Electronics,Pacific Wholesale,3,110.09,15.56
+SKU-0065,Apparel,Global Imports Co,4,67.47,14.25
+SKU-0066,Health & Beauty,Acme Distribution,1,99.92,78.18
+SKU-0067,Grocery,Northwind Traders,2,114.44,39.97
+SKU-0068,Beverages,Global Imports Co,4,62.78,53.51
+SKU-0069,Home & Kitchen,Global Imports Co,4,21.42,13.41
+SKU-0070,Electronics,Northwind Traders,2,53.34,8.15
+SKU-0071,Apparel,Global Imports Co,4,90.34,23.78
+SKU-0072,Health & Beauty,Global Imports Co,4,107.43,32.24
+SKU-0073,Grocery,Acme Distribution,1,93.1,107.99
+SKU-0074,Beverages,Pacific Wholesale,3,46.09,37.4
+SKU-0075,Home & Kitchen,Global Imports Co,4,32.97,35.93
+SKU-0076,Electronics,Acme Distribution,1,30.43,5.76
+SKU-0077,Apparel,Acme Distribution,1,20.09,47.78
+SKU-0078,Health & Beauty,Acme Distribution,1,72.73,25.25
+SKU-0079,Grocery,Pacific Wholesale,3,38.62,112.93
+SKU-0080,Beverages,Global Imports Co,4,116.68,60.11
+SKU-0081,Home & Kitchen,Northwind Traders,2,3.64,16.72
+SKU-0082,Electronics,Pacific Wholesale,3,17.56,18.84
+SKU-0083,Apparel,Acme Distribution,1,61.75,8.74
+SKU-0084,Health & Beauty,Pacific Wholesale,3,70.57,20.53
+SKU-0085,Grocery,Northwind Traders,2,86.42,51.62
+SKU-0086,Beverages,Acme Distribution,1,17.46,24.77
+SKU-0087,Home & Kitchen,Northwind Traders,2,48.91,22.43
+SKU-0088,Electronics,Acme Distribution,1,59.65,8.63
+SKU-0089,Apparel,Pacific Wholesale,3,35.8,40.16
+SKU-0090,Health & Beauty,Pacific Wholesale,3,4.93,21.93
+SKU-0091,Grocery,Pacific Wholesale,3,14.5,64.96
+SKU-0092,Beverages,Pacific Wholesale,3,51.46,46.87
+SKU-0093,Home & Kitchen,Acme Distribution,1,112.1,41.89
+SKU-0094,Electronics,Global Imports Co,4,57.15,8.79
+SKU-0095,Apparel,Pacific Wholesale,3,14.88,25.36
+SKU-0096,Health & Beauty,Global Imports Co,4,96.02,21.61
+SKU-0097,Grocery,Northwind Traders,2,73.51,55.76
+SKU-0098,Beverages,Acme Distribution,1,46.15,35.46
+SKU-0099,Home & Kitchen,Global Imports Co,4,104.36,17.25
+SKU-0100,Electronics,Northwind Traders,2,31.25,5.17
+SKU-0101,Apparel,Northwind Traders,2,98.36,13.43
+SKU-0102,Health & Beauty,Acme Distribution,1,9.85,110.88
+SKU-0103,Grocery,Northwind Traders,2,99.31,69.97
+SKU-0104,Beverages,Pacific Wholesale,3,18.98,28.86
+SKU-0105,Home & Kitchen,Global Imports Co,4,35.6,21.89
+SKU-0106,Electronics,Global Imports Co,4,15.63,9.42
+SKU-0107,Apparel,Pacific Wholesale,3,22.61,19.51
+SKU-0108,Health & Beauty,Acme Distribution,1,71.75,23.37
+SKU-0109,Grocery,Pacific Wholesale,3,39.52,64.35
+SKU-0110,Beverages,Pacific Wholesale,3,105.25,46.09
+SKU-0111,Home & Kitchen,Global Imports Co,4,23.42,20.76
+SKU-0112,Electronics,Global Imports Co,4,31.43,35.48
+SKU-0113,Apparel,Pacific Wholesale,3,7.81,26.17
+SKU-0114,Health & Beauty,Pacific Wholesale,3,100.35,18.19
+SKU-0115,Grocery,Acme Distribution,1,13.7,74.47
+SKU-0116,Beverages,Acme Distribution,1,108.51,68.31
+SKU-0117,Home & Kitchen,Acme Distribution,1,93.98,14.56
+SKU-0118,Electronics,Global Imports Co,4,93.92,10.24
+SKU-0119,Apparel,Pacific Wholesale,3,62.68,19.64
+SKU-0120,Health & Beauty,Acme Distribution,1,56.61,58.17
+SKU-0121,Grocery,Global Imports Co,4,33.44,64.96
+SKU-0122,Beverages,Northwind Traders,2,58.39,38.07
+SKU-0123,Home & Kitchen,Acme Distribution,1,45.37,39.16
+SKU-0124,Electronics,Northwind Traders,2,40.64,14.75
+SKU-0125,Apparel,Northwind Traders,2,37.03,13.7
+SKU-0126,Health & Beauty,Northwind Traders,2,110.13,53.85
+SKU-0127,Grocery,Global Imports Co,4,65.18,101.92
+SKU-0128,Beverages,Northwind Traders,2,79.01,98.64
+SKU-0129,Home & Kitchen,Acme Distribution,1,76.68,15.75
+SKU-0130,Electronics,Global Imports Co,4,88.72,7.31
+SKU-0131,Apparel,Acme Distribution,1,103.56,31.28
+SKU-0132,Health & Beauty,Acme Distribution,1,74.5,30.97
+SKU-0133,Grocery,Pacific Wholesale,3,11.97,136.13
+SKU-0134,Beverages,Acme Distribution,1,18.21,22.18
+SKU-0135,Home & Kitchen,Global Imports Co,4,72.05,14.26
+SKU-0136,Electronics,Global Imports Co,4,95.82,13.32
+SKU-0137,Apparel,Global Imports Co,4,71.63,22.33
+SKU-0138,Health & Beauty,Global Imports Co,4,74.71,22.18
+SKU-0139,Grocery,Acme Distribution,1,69.55,100.91
+SKU-0140,Beverages,Acme Distribution,1,63.67,16.05
+SKU-0141,Home & Kitchen,Pacific Wholesale,3,60.07,21.69
+SKU-0142,Electronics,Global Imports Co,4,111.89,3.95
+SKU-0143,Apparel,Global Imports Co,4,12.35,10.8
+SKU-0144,Health & Beauty,Acme Distribution,1,51.4,35.41
+SKU-0145,Grocery,Global Imports Co,4,41.37,86.53
+SKU-0146,Beverages,Global Imports Co,4,91.98,49.97
+SKU-0147,Home & Kitchen,Pacific Wholesale,3,39.1,12.21
+SKU-0148,Electronics,Northwind Traders,2,19.44,9.34
+SKU-0149,Apparel,Acme Distribution,1,47.23,13.66
+SKU-0150,Health & Beauty,Global Imports Co,4,67.25,58.43
+SKU-0151,Grocery,Global Imports Co,4,58.57,65.72
+SKU-0152,Beverages,Global Imports Co,4,118.42,45.23
+SKU-0153,Home & Kitchen,Acme Distribution,1,15.98,26.29
+SKU-0154,Electronics,Pacific Wholesale,3,77.17,28.5
+SKU-0155,Apparel,Acme Distribution,1,82.96,45.28
+SKU-0156,Health & Beauty,Acme Distribution,1,55.61,31.49
+SKU-0157,Grocery,Pacific Wholesale,3,56.11,34.16
+SKU-0158,Beverages,Global Imports Co,4,37.63,31.48
+SKU-0159,Home & Kitchen,Pacific Wholesale,3,15.05,20.38
+SKU-0160,Electronics,Global Imports Co,4,105.75,3.54
+SKU-0161,Apparel,Pacific Wholesale,3,14.56,27.05
+SKU-0162,Health & Beauty,Northwind Traders,2,12.67,31.93
+SKU-0163,Grocery,Pacific Wholesale,3,30.42,76.16
+SKU-0164,Beverages,Global Imports Co,4,93.66,41.51
+SKU-0165,Home & Kitchen,Global Imports Co,4,79.44,15.08
+SKU-0166,Electronics,Acme Distribution,1,2.64,8.87
+SKU-0167,Apparel,Acme Distribution,1,96.57,8.97
+SKU-0168,Health & Beauty,Acme Distribution,1,102.23,15.4
+SKU-0169,Grocery,Acme Distribution,1,111.48,84.06
+SKU-0170,Beverages,Acme Distribution,1,84.38,49.19
+SKU-0171,Home & Kitchen,Global Imports Co,4,16.74,17.45
+SKU-0172,Electronics,Global Imports Co,4,89.93,9.57
+SKU-0173,Apparel,Pacific Wholesale,3,20.32,15.09
+SKU-0174,Health & Beauty,Pacific Wholesale,3,24.78,15.41
+SKU-0175,Grocery,Acme Distribution,1,117.66,86.14
+SKU-0176,Beverages,Northwind Traders,2,8.43,24.16
+SKU-0177,Home & Kitchen,Acme Distribution,1,106.33,22.29
+SKU-0178,Electronics,Pacific Wholesale,3,22.43,4.39
+SKU-0179,Apparel,Northwind Traders,2,117.64,17.3
+SKU-0180,Health & Beauty,Acme Distribution,1,94.52,22.35
+SKU-0181,Grocery,Northwind Traders,2,19.13,69.56
+SKU-0182,Beverages,Pacific Wholesale,3,37.56,81.53
+SKU-0183,Home & Kitchen,Northwind Traders,2,78.61,29.1
+SKU-0184,Electronics,Pacific Wholesale,3,19.52,16.51
+SKU-0185,Apparel,Northwind Traders,2,57.95,25.74
+SKU-0186,Health & Beauty,Pacific Wholesale,3,17.82,76.39
+SKU-0187,Grocery,Global Imports Co,4,52.49,97.38
+SKU-0188,Beverages,Northwind Traders,2,76.89,52.28
+SKU-0189,Home & Kitchen,Global Imports Co,4,27.68,12.37
+SKU-0190,Electronics,Northwind Traders,2,39.41,3.93
+SKU-0191,Apparel,Global Imports Co,4,57.95,19.28
+SKU-0192,Health & Beauty,Acme Distribution,1,69.55,49.35
+SKU-0193,Grocery,Northwind Traders,2,78.46,49.96
+SKU-0194,Beverages,Pacific Wholesale,3,39.31,48.91
+SKU-0195,Home & Kitchen,Acme Distribution,1,52.91,29.05
+SKU-0196,Electronics,Global Imports Co,4,44.56,10.03
+SKU-0197,Apparel,Global Imports Co,4,106.6,41.93
+SKU-0198,Health & Beauty,Pacific Wholesale,3,61.43,38.96
+SKU-0199,Grocery,Pacific Wholesale,3,39.11,42.25
+SKU-0200,Beverages,Pacific Wholesale,3,60.31,30.68
